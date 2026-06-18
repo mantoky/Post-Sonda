@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#007a3d">
+    <title>Post Sonda - Desktop</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">VALE</div>
+        <div>
+          <strong>Relatórios de Manutenção</strong>
+          <span>Registros fotográficos por tarefa de OM</span>
+        </div>
+      </div>
+      <div class="sync-chip" id="storageStatus">Banco local pronto</div>
+    </header>
+
+    <main class="shell">
+      <aside class="sidebar">
+        <button class="nav-btn active" data-view="report">Relatório</button>
+        <button class="nav-btn" data-view="tasks">Tarefas e fotos</button>
+        <button class="nav-btn" data-view="models">Modelos</button>
+        <button class="nav-btn" data-view="archive">Banco local</button>
+      </aside>
+
+      <section class="workspace">
+        <section class="view active" id="view-report">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Dados iniciais</p>
+              <h1>Novo relatório técnico</h1>
+            </div>
+            <div class="actions">
+              <button class="ghost" id="newReportBtn">Novo</button>
+              <button class="primary" id="saveReportBtn">Salvar relatório</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Tipo pelo título da OM
+              <select id="templateSelect"></select>
+            </label>
+            <label>
+              Local Zabbix
+              <input id="zabbixLocal" placeholder="Ex.: FECL-APD-ENE-TELEC-AB_01-TW_01">
+            </label>
+            <label>
+              Local de operação
+              <input id="operationPlace" placeholder="Informe o local de operação">
+            </label>
+            <label>
+              Número da OM
+              <input id="maintenanceOrder" inputmode="numeric" placeholder="202602738010">
+            </label>
+            <label>
+              Data
+              <input id="reportDate" type="date">
+            </label>
+            <label>
+              Hora
+              <input id="reportTime" type="time">
+            </label>
+            <label>
+              Contratante
+              <input id="clientCompany" value="Vale">
+            </label>
+            <label>
+              Contratada
+              <input id="contractorCompany" value="Sonda">
+            </label>
+          </div>
+
+          <div class="summary-band">
+            <div>
+              <span>Modelo carregado</span>
+              <strong id="currentModelName">-</strong>
+            </div>
+            <div>
+              <span>Tarefas</span>
+              <strong id="taskCount">0</strong>
+            </div>
+            <div>
+              <span>Fotos registradas</span>
+              <strong id="photoCount">0</strong>
+            </div>
+          </div>
+
+          <div class="extracted-note">
+            <strong>Base inicial lida dos PDFs:</strong>
+            <span id="sourceFilesText"></span>
+          </div>
+        </section>
+
+        <section class="view" id="view-tasks">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Execução em campo</p>
+              <h1>Checklist fotográfico</h1>
+            </div>
+            <div class="actions">
+              <button class="ghost" id="saveAsModelBtn">Salvar como modelo</button>
+            </div>
+          </div>
+          <div id="tasksList" class="tasks-list"></div>
+          <div class="task-list-footer">
+            <button class="primary" id="addTaskBtn">Adicionar nova Tarefa</button>
+          </div>
+        </section>
+
+        <section class="view" id="view-models">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Banco de modelos</p>
+              <h1>Editar tarefas por tipo de relatório</h1>
+            </div>
+            <div class="actions">
+              <button class="ghost" id="importModelBtn">Importar dados</button>
+              <input id="importModelInput" class="hidden-input" type="file" accept=".txt,.json,application/json,text/plain">
+              <button class="primary" id="createModelBtn">Criar modelo</button>
+            </div>
+          </div>
+          <div class="models-layout">
+            <div class="model-list" id="modelList"></div>
+            <div class="model-editor">
+              <label>
+                Título do modelo
+                <input id="modelTitleInput">
+              </label>
+              <label>
+                Tarefas, uma por linha
+                <textarea id="modelTasksInput" rows="16"></textarea>
+              </label>
+              <div class="actions">
+                <button class="ghost" id="deleteModelBtn">Excluir modelo</button>
+                <button class="primary" id="saveModelBtn">Salvar modelo</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-archive">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Persistência local</p>
+              <h1>Relatórios salvos neste navegador</h1>
+            </div>
+            <div class="actions">
+              <button class="ghost" id="exportReportBtn">Baixar JSON</button>
+              <button class="ghost" id="downloadDocBtn">Gerar DOC</button>
+              <button class="primary" id="printReportBtn">Gerar PDF</button>
+            </div>
+          </div>
+          <div id="archiveList" class="archive-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="camera-modal" id="cameraModal" aria-hidden="true">
+      <div class="camera-panel">
+        <div class="section-head compact">
+          <div>
+            <p class="eyebrow">Câmera</p>
+            <h2 id="cameraTaskTitle">Registrar foto</h2>
+          </div>
+          <button class="ghost" id="closeCameraBtn">Fechar</button>
+        </div>
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <canvas id="cameraCanvas" hidden></canvas>
+        <div class="actions">
+          <button class="ghost" id="cameraFallbackBtn">Usar câmera nativa</button>
+          <button class="primary" id="capturePhotoBtn">Capturar foto</button>
+        </div>
+      </div>
+    </div>
+
+    <template id="taskTemplate">
+      <article class="task-card">
+        <div class="task-title-row">
+          <div>
+            <span class="task-index"></span>
+            <h3 class="task-title"></h3>
+          </div>
+          <div class="task-media-actions">
+            <button class="file-capture camera-button" type="button">Tirar foto</button>
+            <input class="photo-camera-input hidden-input" type="file" accept="image/*" capture="environment">
+            <label class="file-capture media-capture">
+              Inserir mídia
+              <input class="photo-media-input" type="file" accept="image/*">
+            </label>
+          </div>
+        </div>
+        <div class="photo-grid"></div>
+      </article>
+    </template>
+
+    <template id="photoTemplate">
+      <article class="photo-item">
+        <div class="photo-frame">
+          <img alt="Registro fotográfico da tarefa">
+        </div>
+        <div class="photo-tools">
+          <button class="ghost rotate-left">Girar -90</button>
+          <button class="ghost rotate-right">Girar +90</button>
+          <button class="danger remove-photo">Remover</button>
+        </div>
+        <textarea class="photo-note" rows="3" placeholder="Texto referente a esta foto"></textarea>
+        <div class="checks">
+          <label><input type="checkbox" class="ok-check"> Em conformidade</label>
+          <label><input type="checkbox" class="nok-check"> Não conformidade</label>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="../shared/firebase-config.js"></script>
+    <script src="../shared/firebase-sync.js"></script>
+    <script src="../shared/maintenance-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

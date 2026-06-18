@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Post Sonda</title>
+    <meta name="theme-color" content="#007a3d">
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #17211c;
+        background: #f3f7f4;
+      }
+      main {
+        width: min(720px, calc(100% - 32px));
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #dfe8e2;
+        border-radius: 8px;
+        box-shadow: 0 12px 28px rgba(23, 33, 28, 0.11);
+      }
+      h1 {
+        margin: 0 0 8px;
+        color: #007a3d;
+      }
+      p {
+        margin: 0 0 20px;
+        color: #66756d;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      a {
+        min-height: 48px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: #007a3d;
+        border-radius: 8px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      a.secondary {
+        color: #007a3d;
+        background: #e7f3ec;
+        border: 1px solid #bfddcb;
+      }
+      @media (max-width: 640px) {
+        .actions { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Post Sonda</h1>
+      <p>Escolha a versão do aplicativo conforme o dispositivo em uso.</p>
+      <div class="actions">
+        <a href="mobile/">Abrir versão Mobile</a>
+        <a href="desktop/" class="secondary">Abrir versão Desktop</a>
+      </div>
+    </main>
+    <script>
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+      if (!location.search.includes("manual=1")) {
+        location.replace(isMobile ? "mobile/" : "desktop/");
+      }
+    </script>
+  </body>
+</html>

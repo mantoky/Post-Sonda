@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "title": "INSP SENSITIVA ABRIGO - EXEMPLO IMPORTADO",
+      "activity": "Inspeção Sensitiva (INP)",
+      "orders": [
+        {
+          "om": "202602738010",
+          "tag": "AB_01",
+          "local": "FECJ-APD-TEL-REDTI-AB_01",
+          "file": "01_OM_202602738010__TAG_AB_01__INSP_SENSITIVA_ABRIGO.pdf"
+        }
+      ],
+      "tasks": [
+        "VERIFICAR CLIMATIZAÇÃO DA SALA",
+        "VERIFICAR CONDIÇÕES DO TELHADO E CALHAS",
+        "VERIFICAR FUNCIONAMENTO DAS CAMERAS"
+      ]
+    },
+    {
+      "title": "MEDIÇÃO DE CARGA - EXEMPLO IMPORTADO",
+      "activity": "Ajuste (ADJ)",
+      "orders": [
+        {
+          "om": "202602679446",
+          "tag": "FECL-APD-ENE-TELEC-AB_01-TW_01",
+          "local": "FECL-APD-ENE-TELEC-AB_01-TW_01",
+          "file": "Medicao de Carga_FECJ-APD-ENE-TELEC-AB_01-TW_01.pdf"
+        }
+      ],
+      "tasks": [
+        "ABERTURA DE QUADRO ELETRICO",
+        "SEGREGAÇÃO DE CABOS ELETRICOS PARA REALIZAR MEDIÇÃO DA CORRENTE",
+        "VALIDAÇÃO DE CORRENTE DOS DIJUNTORES ATRAVES DE ALICATE AMPERIMETRO"
+      ]
+    }
+  ]
+}
