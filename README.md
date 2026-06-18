@@ -34,6 +34,16 @@ netlify deploy --dir .
 netlify deploy --prod --dir .
 ```
 
+Site criado:
+
+```text
+Site ID: 20c0b5fe-c7b2-4c6c-b902-83616bb03fd2
+Produção: https://post-sonda.netlify.app
+Admin: https://app.netlify.com/projects/post-sonda
+Preview validado: https://6a33548c2f463b90b27d86a2--post-sonda.netlify.app
+Deploy produção validado: 6a3354c4037ba0d0afca80c8
+```
+
 ## GitHub
 
 Repositório informado:
@@ -63,4 +73,10 @@ Antes de produção, salve o deploy id retornado pelo Netlify. Para restaurar:
 
 ```powershell
 netlify api restoreSiteDeploy --data '{"site_id":"SITE_ID","deploy_id":"DEPLOY_ID"}'
+```
+
+Restore da versão publicada em 2026-06-18:
+
+```powershell
+netlify api restoreSiteDeploy --data '{"site_id":"20c0b5fe-c7b2-4c6c-b902-83616bb03fd2","deploy_id":"6a3354c4037ba0d0afca80c8"}'
 ```
